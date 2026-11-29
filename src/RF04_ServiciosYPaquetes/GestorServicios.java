@@ -26,6 +26,25 @@ public class GestorServicios
         this.contaPaq = 0;
     }
     
+    // ---------- Getters del gestor ------------------
+
+    public ServicioAdicional[] getServicios() {
+        return servicios;
+    }
+
+    public PaquetePromocional[] getPaquetes() {
+        return paquetes;
+    }
+
+    public int getContaServ() {
+        return contaServ;
+    }
+
+    public int getContaPaq() {
+        return contaPaq;
+    }
+    
+    
     // ---------- Metodos de servicios --------------
     
     public void RegistrarServicio(ServicioAdicional ref)
@@ -178,7 +197,8 @@ public class GestorServicios
         
     }
     
-    public void ModificarPaquete(String nom, String nuevoNom, ServicioAdicional[] nuevoServicio, float nuevoPrecio) // reemplazar con nuevo nombre
+    public void ModificarPaquete(String nom, String nuevoNom, ServicioAdicional[] nuevoServicio, 
+                                 float nuevoPrecio) // reemplazar con nuevo nombre
     {
         boolean encontrado = false;
         boolean repetido = false;
