@@ -52,5 +52,30 @@ public class PaquetePromocional implements Cobrable
         this.precioPromo = precioPromo;
     }
     
+    // ----------- Gestionar el stock -------------
+
+    @Override
+    public boolean stockDispo(int cantidad) 
+    {
+        for (int i=0;i<servicios.length;i++)
+        {
+            if (!servicios[i].stockDispo(cantidad))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public void descontarStock(int cantidad) 
+    {
+        for (int i=0;i<servicios.length;i++)
+        {
+            servicios[i].descontarStock(cantidad);
+        }
+    }
+    
+    
     
 }

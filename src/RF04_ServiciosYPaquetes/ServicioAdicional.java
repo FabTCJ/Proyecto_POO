@@ -57,6 +57,20 @@ public class ServicioAdicional implements Cobrable
         this.stock = stock;
     }
     
+    // ---------- Gestionar el stock -----------------
+
+    @Override
+    public boolean stockDispo(int cantidad) 
+    {
+        return stock >= cantidad;
+    }
+
+    @Override
+    public void descontarStock(int cantidad) 
+    {
+        stock = stock - cantidad;
+    }
+    
     
     
 }

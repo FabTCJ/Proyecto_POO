@@ -163,7 +163,7 @@ public class GestorServicios
             
             if (repetido)
             {
-                JOptionPane.showConfirmDialog(null, "El nombre de servicio ya se encuentra registrado.");
+                JOptionPane.showConfirmDialog(null, "El nombre de paquete ya se encuentra registrado.");
             }
             else
             {
@@ -181,22 +181,32 @@ public class GestorServicios
     public void ModificarPaquete(String nom, String nuevoNom, ServicioAdicional[] nuevoServicio, float nuevoPrecio) // reemplazar con nuevo nombre
     {
         boolean encontrado = false;
+        boolean repetido = false;
         for (int i=0;i<contaPaq;i++)
         {
             if (paquetes[i].getNombre().equalsIgnoreCase(nom))
             {
+                encontrado = true;
                 for (int j=0;j<contaPaq;j++)
                 {
                     if (j != i && paquetes[j].getNombre().equalsIgnoreCase(nuevoNom)) // verificar que el paquete no este repetido
                     {
-                        JOptionPane.showMessageDialog(null, "El nombre del paquete ingresado ya existe.");
+                        repetido = true;
+                        break;
                     }
                 }
-                encontrado = true;
-                paquetes[i].setNombrePaq(nuevoNom);
-                paquetes[i].setServicios(nuevoServicio);
-                paquetes[i].setPrecioPromo(nuevoPrecio);
-                JOptionPane.showMessageDialog(null, "Cambios realizados con éxito.");
+                
+                if (repetido)
+                {
+                    JOptionPane.showMessageDialog(null, "El nombre del paquete ya existe.");
+                }
+                else
+                {
+                    paquetes[i].setNombrePaq(nuevoNom);
+                    paquetes[i].setServicios(nuevoServicio);
+                    paquetes[i].setPrecioPromo(nuevoPrecio);
+                    JOptionPane.showMessageDialog(null, "Cambios realizados con éxito.");
+                }
                 break;
             }
         }

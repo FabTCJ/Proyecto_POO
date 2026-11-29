@@ -12,4 +12,7 @@ public interface Cobrable
 {
     String getNombre();
     float getPrecioU();
+    
+    boolean stockDispo(int cantidad);
+    void descontarStock(int cantidad);
 }
