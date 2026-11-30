@@ -1,4 +1,4 @@
-package PREGUNTARF06;
+package rf06
 
 /**
  *
