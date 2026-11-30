@@ -1,0 +1,69 @@
+package PREGUNTARF06;
+
+import rf03_jugadores.Jugador;
+import rf05_Reservas.DetalleServicio;
+import rf02_canchas.Cancha;
+
+/**
+ *
+ * @author diego
+ */
+public class Prueba {
+
+    public static void main(String[] args) {
+        // 1. Creamos una cancha de prueba (subclase concreta porque Cancha es abstract)
+        Cancha cancha1 = new Cancha(101, "Cancha Sintética A", 10, 100.0) {
+            @Override
+            public String getTipo() {
+                return "Fútbol 5";
+            }
+
+            @Override
+            public double CalcularTarifa(int hora) {
+                if (hora >= 18) {
+                    return getTarifaBase() * 1.20;
+                }
+                return getTarifaBase();
+            }
+        };
+
+        // 2. Creamos la reserva (ajusta los parámetros si tu constructor de Reserva tiene otros)
+        Reserva r1 = new Reserva(
+        null,                      // titular (Jugador)
+        cancha1,                   // cancha (Cancha)
+        "30/11/2026",              // fecha
+        18,                        // horaInicio
+        2,                         // duracion
+        new Jugador[0],            // participantes
+        new DetalleServicio[0],    // detalles
+        null                       // registradoPor (Empleado)
+);
+r1.setNumero(1);
+r1.registrarEstadoInicial();
+        r1.registrarEstadoInicial();
+
+        System.out.println("=== ESTADO INICIAL ===");
+        System.out.println("Reserva: " + r1.getEstadoTexto() + " | Cancha: " + cancha1.getEstadoTexto());
+
+        // 3. Flujo operativo: Confirmada -> En Juego -> Finalizada
+        System.out.println("\n--- Paso 1: Confirmar ---");
+        System.out.println(r1.cambiarEstado(Reserva.CONFIRMADA, null, "29/11/2026 15:00", "Adelanto 50% pagado"));
+        System.out.println("Reserva: " + r1.getEstadoTexto() + " | Cancha: " + cancha1.getEstadoTexto());
+
+        System.out.println("\n--- Paso 2: Iniciar partido ---");
+        System.out.println(r1.cambiarEstado(Reserva.EN_JUEGO, null, "30/11/2026 18:00", "Ingreso de jugadores"));
+        System.out.println("Reserva: " + r1.getEstadoTexto() + " | Cancha: " + cancha1.getEstadoTexto());
+
+        System.out.println("\n--- Paso 3: Finalizar ---");
+        System.out.println(r1.cambiarEstado(Reserva.FINALIZADA, null, "30/11/2026 20:00", "Cierre del partido"));
+        System.out.println("Reserva: " + r1.getEstadoTexto() + " | Cancha: " + cancha1.getEstadoTexto());
+
+        // 4. Intentar modificar una reserva ya Finalizada (debe bloquearse)
+        System.out.println("\n--- Paso 4: Intentar modificar reserva Finalizada ---");
+        System.out.println(r1.cambiarEstado(Reserva.CANCELADA, null, "30/11/2026 20:10", "Intento de cancelación"));
+
+        // 5. Mostrar todo el historial de cambios
+        System.out.println("\n=== HISTORIAL DE CAMBIOS ===");
+        System.out.println(r1.verHistorial());
+    }
+}
