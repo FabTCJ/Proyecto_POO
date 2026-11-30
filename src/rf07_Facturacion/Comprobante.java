@@ -1,7 +1,6 @@
-package rf07_facturacion;
+package rf07_Facturacion;
 
-
-import rf05_Reservas.reserva;
+import rf05_Reservas.Reserva;
 
 public class Comprobante {
 
