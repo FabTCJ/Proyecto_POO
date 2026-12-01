@@ -16,11 +16,6 @@ import rf02_canchas.GestorCanchas;
 import rf03_jugadores.GestorJugadores;
 import rf05_Reservas.GestorReservas;
 import rf07_Facturacion.GestorFacturacion;
-import rf03_jugadores.Regular;
-import rf03_jugadores.Frecuente;
-import rf03_jugadores.Jugador;
-
-
 
 /**
  * Clase que arranca el programa: crea los gestores UNA sola vez, carga algunos datos
@@ -51,20 +46,5 @@ public class Principal
         VentanaPrincipal ventana = new VentanaPrincipal(gestorEmpleados, gestorCanchas, gestorJugadores,
                 gestorServicios, gestorReservas, gestorFacturacion);
         ventana.setVisible(true);
-        
- 
-// Jugador Regular que ya tiene 4 reservas finalizadas (le falta 1 para pasar a Frecuente)
-    Jugador carlos = new Regular(11111111, "Carlos", "Mena", "987654321", "carlos@mail.com");
-        for (int i = 0; i < 4; i++) 
-        {
-        carlos.incrementarReservasFinalizadas();
-        }
-gestorJugadores.Registrar(carlos);
-
-// Jugador Regular nuevo y jugador que ya es Frecuente
-gestorJugadores.Registrar(new Regular(22222222, "Diana", "Ruiz", "987111222", "diana@mail.com"));
-gestorJugadores.Registrar(new Frecuente(33333333, "Lucia", "Vega", "987555666", "lucia@mail.com"));
-
-    
     }
 }
