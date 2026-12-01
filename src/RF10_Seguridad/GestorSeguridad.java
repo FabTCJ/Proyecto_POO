@@ -29,8 +29,8 @@ public class GestorSeguridad {
         for (int i = 0; i < empleados.length; i++) {
             Empleado emp = empleados[i];
             if (emp != null) {
-                if (emp.getUsuario() == usuarioIngresado) {
-                    if (emp.getContraseña() == contrasenaIngresada) {
+                if (emp.getUsuario().equals(usuarioIngresado)) {
+                    if (emp.getContraseña().equals(contrasenaIngresada)) {
                         Empleado empleadoEncontrado = emp;
                         return empleadoEncontrado;
                     }

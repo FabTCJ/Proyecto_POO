@@ -68,7 +68,7 @@ public class VentanaPrincipal extends JFrame {
         inicializarComponentes();
         cargarCanchasCombo();
         actualizarPermisos();
-        pack();
+        setSize(860, 560);
         setLocationRelativeTo(null);
     }
 
@@ -253,7 +253,7 @@ public class VentanaPrincipal extends JFrame {
         boolean log = (usuarioActual != null);
         btnCanchasTarifas.setEnabled(log && usuarioActual.puedeGestionarCanchas());
         btnJugadoresReservas.setEnabled(log && (usuarioActual.puedeGestionarJugadores() || usuarioActual.puedeGestionarReservas()));
-        btnPartidosIncidencias.setEnabled(log && usuarioActual.puedeOperarPartidos());
+        btnPartidosIncidencias.setEnabled(log && (usuarioActual.puedeOperarPartidos() || usuarioActual.puedeGestionarReservas()));
         btnFacturacion.setEnabled(log && usuarioActual.puedeFacturar());
         btnReportes.setEnabled(log && usuarioActual.puedeVerReportes());
         btnVerAgenda.setEnabled(log && usuarioActual.puedeVerAgenda());
@@ -339,13 +339,13 @@ public class VentanaPrincipal extends JFrame {
         int sel = JOptionPane.showOptionDialog(this, "Reserva #" + r.getNumero() + " (" + r.getEstadoTexto() + ")",
                 "Estado", JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, ops, ops[0]);
         if (sel == 0) {
-            areaAgenda.setText(r.cambiarEstado(Reserva.CONFIRMADA, usuarioActual, txtFecha.getText(), "Confirmada GUI"));
+            areaAgenda.setText(r.confirmar(usuarioActual, txtFecha.getText()));
         } else if (sel == 1) {
-            areaAgenda.setText(r.cambiarEstado(Reserva.EN_JUEGO, usuarioActual, txtFecha.getText(), "Inicio GUI"));
+            areaAgenda.setText(r.iniciar(usuarioActual, txtFecha.getText()));
             cargarCanchasCombo();
         } else if (sel == 2) {
             int ant = r.getEstado();
-            String m = r.cambiarEstado(Reserva.FINALIZADA, usuarioActual, txtFecha.getText(), "Fin GUI");
+            String m = r.finalizar(usuarioActual, txtFecha.getText());
             if (ant != Reserva.FINALIZADA && r.getEstado() == Reserva.FINALIZADA && gestorJugadores != null) {
                 gestorJugadores.sumarReservaFinalizada(r.getTitular().getDNI());
             }
