@@ -48,6 +48,7 @@ public class Principal
         ventana.setVisible(true);
 
         // Jugador Regular que ya tiene 4 reservas finalizadas (le falta 1 para pasar a Frecuente)
+        // La parte que faltaba para registrar la reserva
         Jugador carlos = new Regular(11111111, "Carlos", "Mena", "987654321", "carlos@mail.com");
         for (int i = 0; i < 4; i++) 
         {
